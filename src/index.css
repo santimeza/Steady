@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-paper text-ink font-body antialiased;
+  background-image:
+    linear-gradient(rgba(217, 210, 192, 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(217, 210, 192, 0.35) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Blueprint corner-mark card: used for every panel/site-sign in the app */
+.site-card {
+  @apply relative bg-paper border border-line rounded-sm p-6;
+}
+.site-card::before,
+.site-card::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: theme('colors.blueprint.DEFAULT');
+  opacity: 0.7;
+}
+.site-card::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+.site-card::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+
+.eyebrow {
+  @apply font-mono text-xs uppercase tracking-widest text-blueprint-dark/85;
+}
+
+/* Tinted variants of .site-card for stat highlights that should visually
+   pop rather than blend in with neutral panels. */
+.accent-card-blueprint {
+  @apply bg-blueprint/[0.06] border-blueprint/40;
+}
+.accent-card-gold {
+  @apply bg-progress-yellow/[0.12] border-progress-yellow;
+}
+.accent-card-green {
+  @apply bg-progress-green/[0.08] border-progress-green/50;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-sm bg-blueprint text-paper font-body font-semibold px-4 py-2 transition-colors hover:bg-blueprint-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blueprint-dark disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-sm border border-line bg-transparent text-ink font-body font-semibold px-4 py-2 transition-colors hover:border-blueprint hover:text-blueprint-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blueprint-dark;
+}
+
+.input-field {
+  @apply w-full rounded-sm border border-line bg-white/60 px-3 py-2 font-body text-ink placeholder:text-ink/65 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blueprint;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
